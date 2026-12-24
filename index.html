@@ -65,6 +65,9 @@ button.day.off.merah,button.day.off.cuti{color:#dc2626}
 .hero img{display:block;width:100%;height:auto;border-radius:12px}
 .hero h1{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:12px 28px;font-size:clamp(28px,4.6vw,52px);color:#fff;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:12px}
 @media(max-width:700px){.hero h1{position:relative;top:auto;left:auto;transform:none;margin:-18px auto 0;font-size:clamp(24px,7.5vw,40px);padding:10px 16px;background:rgba(0,0,0,.62)}}
+.day.hariini{outline:3px solid #ef4444;outline-offset:-1px;font-weight:700;animation:kedip 1s ease-in-out infinite}
+@keyframes kedip{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.day.hariini{animation:none}}
 </style>
 </head>
 <body>
@@ -240,7 +243,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 const now=new Date();
 let year=now.getFullYear();
-const open=new Set([now.getMonth()]);
+const open=new Set();
 
 $("legend").innerHTML=Object.values(KATEGORI).map(([n,c])=>`<li><i style="background:${c}"></i>${n}</li>`).join("");
 
@@ -308,6 +311,15 @@ $("hasil").onclick=ev=>{const b=ev.target.closest("button");if(b)show(b.dataset.
 $("prev").onclick=()=>{year--;render()};
 $("next").onclick=()=>{year++;render()};
 render();
+function tandaiHariIni(){
+ const t=new Date();
+ if(year!==t.getFullYear()) return;
+ const bulan=$("months").children[t.getMonth()];
+ const hari=bulan.querySelectorAll(".day")[t.getDate()-1];
+ if(hari) hari.classList.add("hariini");
+}
+new MutationObserver(tandaiHariIni).observe($("months"),{childList:true});
+tandaiHariIni();
 </script>
 </body>
 </html>

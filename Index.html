@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalender Event Standupindo Jogja</title>
+<meta name="claude:search" content="Kalender event stand up comedy Standupindo Jogja. Pengunjung membuka bulan, mengetuk tanggal berwarna, lalu melihat poster, deskripsi, dan tautan Instagram acara. Tampilan hitam putih dengan warna per kategori.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#000;--card:#fff;--line:#d4d4d4;--mute:#666;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--fg:#fff;--card:#000;--line:#3a3a3a;--mute:#999;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--fg:#fff;--card:#000;--line:#3a3a3a;--mute:#999;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 'DM Sans',sans-serif}
+main{max-width:1100px;margin:auto;padding:40px 16px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,84px);text-align:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.year{display:flex;justify-content:center;align-items:center;gap:20px;margin:16px 0;font:28px Anton,Impact,sans-serif}
+.year button{border:1px solid var(--line);min-width:40px;height:40px;border-radius:6px}
+#cari{font:700 15px 'DM Sans',sans-serif;padding:0 16px}
+#kotak{max-width:520px;margin:0 auto 20px}
+#q{width:100%;font:inherit;padding:11px 14px;background:var(--bg);color:var(--fg);border:2px solid var(--fg);border-radius:6px}
+#hasil button{display:block;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--line)}
+#hasil i{display:inline-block;width:11px;height:11px;margin-right:8px}
+#hasil p{padding:10px 4px}
+button.day.off{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 7px);border:2px dashed var(--mute);color:var(--fg);text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;list-style:none;margin-bottom:24px;font-size:13px}
+.legend i{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.month{border:2px solid var(--fg);border-radius:8px;overflow:hidden;background:var(--card)}
+.head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:800 20px 'Plus Jakarta Sans',sans-serif}
+.head small{font:700 12px 'DM Sans',sans-serif;text-transform:none}
+.open .head{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:12px;text-align:center}
+.dow{font-size:12px;color:var(--mute);padding-bottom:4px}
+.day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;border-radius:4px;color:var(--mute)}
+button.day{color:#fff;font-weight:700}
+.badge{position:absolute;top:1px;right:1px;background:#fff;color:#000;border-radius:9px;font-size:10px;line-height:14px;width:14px}
+dialog{margin:auto;width:min(720px,calc(100% - 24px));max-height:88vh;background:var(--card);color:var(--fg);border:2px solid var(--fg);border-radius:10px;overflow:auto}
+dialog::backdrop{background:#000b}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.close{font-size:28px;line-height:1;padding:0 6px}
+.event{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:18px;padding:16px;border-bottom:1px solid var(--line)}
+.poster{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:6px}
+div.poster{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font:30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.tag{display:inline-block;color:#fff;border-radius:4px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.event h3{font-size:28px;margin-bottom:6px}
+.info{display:inline-block;margin-top:16px;background:var(--fg);color:var(--bg);padding:10px 28px;border-radius:6px;font-weight:700;text-decoration:none}
+@media(max-width:560px){.event{grid-template-columns:1fr}.poster{max-width:280px;margin:auto}}
+.day.merah{color:#dc2626;font-weight:700}
+.day.cuti{color:#dc2626;border:1px dashed #dc2626}
+button.day.merah,button.day.cuti{color:#fff;border:3px solid #ef4444}
+button.day.off.merah,button.day.off.cuti{color:#dc2626}
+.hari{list-style:none;padding:0 12px 12px;font-size:13px}
+.hari b{display:inline-block;width:28px;color:#dc2626}
+.hari b.c{text-decoration:underline dashed}
+.rekap{margin:0 12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.rekap h4{margin-bottom:6px}
+.rekap p{margin-bottom:8px}
+.rekap i{display:inline-block;width:10px;height:10px;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Kalender Event<br>Standupindo Jogja</h1>
+<div class="year"><button id="prev" aria-label="Tahun sebelumnya">‹</button><span id="yr"></span><button id="next" aria-label="Tahun berikutnya">›</button><button id="cari" aria-expanded="false" aria-controls="kotak">Cari</button></div>
+<div id="kotak" hidden><input id="q" type="search" placeholder="Cari judul, tempat, atau kategori" aria-label="Cari event"><div id="hasil"></div></div>
+<ul class="legend" id="legend"></ul>
+<div class="months" id="months"></div>
+</main>
+<dialog id="pop" aria-labelledby="popdate"></dialog>
+<script>
+// KATEGORI: nama dan warna
+const KATEGORI={
+ sharing:["Sharing","#1d4ed8"],
+ openmic:["Open Mic","#15803d"],
+ kolab:["Kolaborasi","#c2410c"],
+ show:["Show","#a16207"],
+ tour:["Tur Nasional","#7e22ce"],
+ lain:["Lainnya","#0f766e"]
+};
+// ===== DAFTAR EVENT  =====
+// Satu event = satu blok { ... }, antar blok dipisah koma.
+// tanggal  : "TAHUN-BULAN-HARI", contoh "2027-01-06"
+// kategori : sharing, openmic, kolab, show, tour, atau lain
+// poster   : "" jika belum ada, atau misalnya "poster/openmic.jpg"
+// libur    : tambahkan  libur: true  jika acara hari itu diliburkan
+// ===== JADWAL RUTIN (tiap minggu) =====
+// mulai dan sampai : tanggal pertama dan batas akhir jadwal
+// libur            : tanggal yang diliburkan, contoh ["2027-03-12", "2027-03-26"]
+function rutin(mulai, sampai, libur, data){
+ const hasil=[], t=new Date(mulai+"T00:00:00Z");
+ for(;;t.setUTCDate(t.getUTCDate()+7)){
+  const tanggal=t.toISOString().slice(0,10);
+  if(tanggal>sampai) return hasil;
+  hasil.push({...data, tanggal, libur:libur.includes(tanggal)});
+ }
+}
+
+const EVENTS=[
+// Open Mic: setiap Jumat
+...rutin("2027-01-08", "2027-12-31", ["2027-03-05", "2027-03-12", "2027-12-31"], {
+  kategori: "openmic",
+  judul: "Open Mic Standupindo Jogja",
+  tempat: "Tilasawa Coffee Roaster",
+  jam: "19.30 WIB",
+  deskripsi: "Free Nonton, Jajan Bayar",
+  poster: "",
+  instagram: ""
+}),
+// Sharing: setiap Selasa
+...rutin("2027-01-05", "2027-12-31", ["2027-03-02", "2027-03-09", "2027-03-16", "2027-05-18", "2027-12-28"], {
+  kategori: "sharing",
+  judul: "Sharing Komika Jogja",
+  tempat: "Zippy Joglo Nologaten",
+  jam: "19.30 WIB",
+  deskripsi: "Tempat untuk sharing materi sebelum naik panggung open mic",
+  poster: "",
+  instagram: ""
+}),
+// Event satuan: tambahkan blok baru di bawah, pisahkan dengan koma
+ {
+  tanggal: "2027-01-30",
+  kategori: "show",
+  judul: "Lika Liku Luka by Damliey",
+  tempat: "Auditorium Plai BMD",
+  jam: "19.00 WIB",
+  deskripsi: "",
+  poster: "",
+  instagram: ""
+ },
+ {
+  tanggal: "2027-02-06",
+  kategori: "show",
+  judul: "Kabinet Bayangin by Om Sam",
+  tempat: "TBA",
+  jam: "19.00 WIB",
+  deskripsi: "",
+  poster: "",
+  instagram: ""
+ },
+ {
+  tanggal: "2027-04-03",
+  kategori: "show",
+  judul: "Sumpah Bukan Saya by Mukmin",
+  tempat: "TBA",
+  jam: "19.00 WIB",
+  deskripsi: "",
+  poster: "",
+  instagram: ""
+ },
+ {
+  tanggal: "2027-04-10",
+  kategori: "tour",
+  judul: "Bintang Emon",
+  tempat: "TBA",
+  jam: "19.00 WIB",
+  deskripsi: "",
+  poster: "",
+  instagram: ""
+ },
+ {
+  tanggal: "2027-04-24",
+  kategori: "show",
+  judul: "Marketing Maksa by Zaen",
+  tempat: "TBA",
+  jam: "19.00 WIB",
+  deskripsi: "",
+  poster: "",
+  instagram: ""
+ },
+ {
+  tanggal: "2027-06-06",
+  kategori: "tour",
+  judul: "Alasan Pulang by Dzawin",
+  tempat: "TBA",
+  jam: "19.00 WIB",
+  deskripsi: "",
+  poster: "",
+  instagram: ""
+ }
+];
+// ===== TANGGAL MERAH (SKB 3 Menteri 2026 dan 2027) =====
+const NASIONAL={}, CUTI={};
+const isi=(obj,daftar)=>daftar.forEach(([nama,...tgl])=>tgl.forEach(t=>obj[t]=nama));
+isi(NASIONAL,[
+ ["Tahun Baru Masehi","2026-01-01","2027-01-01"],
+ ["Isra Mikraj","2026-01-16","2027-01-05","2027-12-26"],
+ ["Tahun Baru Imlek","2026-02-17","2027-02-06"],
+ ["Hari Suci Nyepi","2026-03-19","2027-03-08"],
+ ["Idulfitri","2026-03-21","2026-03-22","2027-03-10","2027-03-11"],
+ ["Wafat Yesus Kristus","2026-04-03","2027-03-26"],
+ ["Paskah","2026-04-05","2027-03-28"],
+ ["Hari Buruh","2026-05-01","2027-05-01"],
+ ["Kenaikan Yesus Kristus","2026-05-14","2027-05-06"],
+ ["Iduladha","2026-05-27","2027-05-17"],
+ ["Hari Raya Waisak","2026-05-31","2027-05-20"],
+ ["Hari Lahir Pancasila","2026-06-01","2027-06-01"],
+ ["Tahun Baru Islam","2026-06-16","2027-06-06"],
+ ["Proklamasi Kemerdekaan","2026-08-17","2027-08-17"],
+ ["Maulid Nabi Muhammad","2026-08-25","2027-08-15"],
+ ["Hari Natal","2026-12-25","2027-12-25"]
+]);
+isi(CUTI,[
+ ["Cuti bersama Imlek","2026-02-16","2027-02-05"],
+ ["Cuti bersama Nyepi","2026-03-18"],
+ ["Cuti bersama Idulfitri","2026-03-20","2026-03-23","2026-03-24","2027-03-09","2027-03-12","2027-03-15"],
+ ["Cuti bersama Wafat Yesus Kristus","2027-03-25"],
+ ["Cuti bersama Kenaikan Yesus Kristus","2026-05-15"],
+ ["Cuti bersama Iduladha","2026-05-28","2027-05-18"],
+ ["Cuti bersama Waisak","2027-05-19"],
+ ["Cuti bersama Natal","2026-12-24","2027-12-24"]
+]);
+const BULAN="Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split(" ");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+const now=new Date();
+let year=now.getFullYear();
+const open=new Set([now.getMonth()]);
+
+$("legend").innerHTML=Object.values(KATEGORI).map(([n,c])=>`<li><i style="background:${c}"></i>${n}</li>`).join("");
+
+function render(){
+ $("yr").textContent=year;
+ $("months").innerHTML=BULAN.map((nama,m)=>{
+  const count=EVENTS.filter(x=>!x.libur&&x.tanggal.startsWith(key(year,m,1).slice(0,7))).length;
+  const isOpen=open.has(m);
+  let body="";
+  if(isOpen){
+   body='<div class="grid">'+["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(d=>`<span class="dow">${d}</span>`).join("")+"<span></span>".repeat(new Date(year,m,1).getDay());
+   for(let d=1;d<=new Date(year,m+1,0).getDate();d++){
+    const k=key(year,m,d),ev=EVENTS.filter(x=>x.tanggal===k);
+    const merah=NASIONAL[k]||new Date(year,m,d).getDay()===0?" merah":CUTI[k]?" cuti":"";
+    const ket=NASIONAL[k]||CUTI[k]||"";
+    if(!ev.length){body+=`<span class="day${merah}" title="${ket}">${d}</span>`;continue}
+    const aktif=ev.filter(x=>!x.libur),cols=aktif.map(x=>KATEGORI[x.kategori][1]);
+    const bg=cols.length>1?`linear-gradient(135deg,${cols.map((c,i)=>`${c} ${i*100/cols.length}% ${(i+1)*100/cols.length}%`).join()})`:cols[0];
+    body+=`<button class="day${aktif.length?"":" off"}${merah}" title="${ket}" style="${aktif.length?"background:"+bg:""}" data-date="${k}" aria-label="${d} ${nama}: ${esc(ev.map(x=>x.judul+(x.libur?" (libur)":"")).join(", "))}">${d}${ev.length>1?`<span class="badge">${ev.length}</span>`:""}</button>`;
+   }
+   body+="</div>";
+   const acara=EVENTS.filter(x=>x.tanggal.startsWith(key(year,m,1).slice(0,7))).sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+   const rekap={};
+   acara.forEach(x=>(rekap[x.judul]??=[]).push(x));
+   if(acara.length)body+=`<div class="rekap"><h4>Event bulan ini</h4>`+Object.entries(rekap).map(([judul,l])=>{
+    const tgl=f=>l.filter(f).map(x=>+x.tanggal.slice(8)).join(", ");
+    const jalan=tgl(x=>!x.libur), off=tgl(x=>x.libur);
+    return `<p><i style="background:${KATEGORI[l[0].kategori][1]}"></i><b>${esc(judul)}</b><br>${jalan?`Tgl ${jalan} · ${esc(l[0].jam)} · ${esc(l[0].tempat)}`:""}${off?`${jalan?"<br>":""}Libur tgl ${off}`:""}</p>`}).join("")+"</div>";
+   const daftar=Object.entries({...CUTI,...NASIONAL}).filter(([t])=>t.startsWith(key(year,m,1).slice(0,7))).sort();
+   if(daftar.length)body+=`<ul class="hari">${daftar.map(([t,n])=>`<li><b class="${NASIONAL[t]?"":"c"}">${+t.slice(8)}</b>${n}</li>`).join("")}</ul>`;
+  }
+  return `<section class="month${isOpen?" open":""}"><button class="head" data-month="${m}" aria-expanded="${isOpen}">${nama}<small>${count?count+" event":""} ${isOpen?"▴":"▾"}</small></button>${body}</section>`;
+ }).join("");
+}
+
+function show(k){
+ const [y,m,d]=k.split("-").map(Number);
+ $("pop").innerHTML=`<div class="top"><h2 id="popdate">${d} ${BULAN[m-1]} ${y}</h2><button class="close" aria-label="Tutup">×</button></div>`+
+ EVENTS.filter(x=>x.tanggal===k).map(x=>{
+  const [n,c]=KATEGORI[x.kategori];
+  const poster=x.poster?`<img class="poster" src="${esc(x.poster)}" alt="Poster ${esc(x.judul)}">`:`<div class="poster" style="background:${c}">${esc(x.judul)}</div>`;
+  return `<article class="event">${poster}<div><span class="tag" style="background:${c}">${n}</span>${x.libur?' <span class="tag" style="background:#555">Libur</span>':""}<h3>${esc(x.judul)}</h3><p><b>${esc(x.jam)}, ${esc(x.tempat)}</b></p><p>${esc(x.deskripsi)}</p>${x.instagram?`<a class="info" href="${esc(x.instagram)}" target="_blank" rel="noopener">Informasi</a>`:""}</div></article>`;
+ }).join("");
+ $("pop").showModal();
+}
+
+$("months").onclick=ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.date)return show(b.dataset.date);
+ const m=+b.dataset.month;
+ open.has(m)?open.delete(m):open.add(m);
+ render();
+ document.querySelector(`[data-month="${m}"]`).focus();
+};
+$("pop").onclick=ev=>{if(ev.target===$("pop")||ev.target.closest(".close"))$("pop").close()};
+function cari(){
+ const q=$("q").value.trim().toLowerCase();
+ const hit=q?EVENTS.filter(x=>[x.judul,x.tempat,x.deskripsi,KATEGORI[x.kategori][0],x.libur?"libur":""].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)):[];
+ $("hasil").innerHTML=hit.map(x=>{const [y,m,d]=x.tanggal.split("-").map(Number);
+  return `<button data-date="${x.tanggal}"><i style="background:${KATEGORI[x.kategori][1]}"></i><b>${esc(x.judul)}</b>${x.libur?" (libur)":""}<br>${d} ${BULAN[m-1]} ${y}, ${esc(x.tempat)}</button>`}).join("")||(q?"<p>Tidak ada event yang cocok. Coba kata lain.</p>":"");
+}
+$("q").oninput=cari;
+$("cari").onclick=()=>{const k=$("kotak");k.hidden=!k.hidden;$("cari").setAttribute("aria-expanded",!k.hidden);if(!k.hidden)$("q").focus()};
+$("hasil").onclick=ev=>{const b=ev.target.closest("button");if(b)show(b.dataset.date)};
+$("prev").onclick=()=>{year--;render()};
+$("next").onclick=()=>{year++;render()};
+render();
+</script>
+</body>
+</html>
